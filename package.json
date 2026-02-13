@@ -1,0 +1,23 @@
+{
+  "name": "munro-product-sync-pro",
+  "version": "1.0.0",
+  "description": "Sync products from Goodshuffle Pro to WooCommerce",
+  "main": "src/index.js",
+  "bin": {
+    "sync-products": "./src/index.js"
+  },
+  "scripts": {
+    "sync": "node src/index.js",
+    "dry-run": "node src/index.js --dry-run"
+  },
+  "type": "module",
+  "dependencies": {
+    "@woocommerce/woocommerce-rest-api": "^1.0.1",
+    "dotenv": "^16.4.7"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}
