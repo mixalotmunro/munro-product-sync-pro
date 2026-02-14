@@ -1,0 +1,234 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  role      String   @default("admin") // admin, sales, warehouse, readonly
+  avatar    String?
+  phone     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  projects     Project[]
+  activities   Activity[]
+  tasks        Task[]
+  messages     Message[]
+}
+
+model Client {
+  id          String   @id @default(cuid())
+  name        String
+  email       String
+  phone       String?
+  company     String?
+  address     String?
+  city        String?
+  state       String?
+  zip         String?
+  notes       String?
+  vipDiscount Float    @default(0)
+  taxExempt   Boolean  @default(false)
+  tags        String?  // comma-separated
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  projects Project[]
+  payments Payment[]
+}
+
+model InventoryCategory {
+  id        String   @id @default(cuid())
+  name      String
+  color     String   @default("#3b82f6")
+  icon      String?
+  createdAt DateTime @default(now())
+
+  items InventoryItem[]
+}
+
+model InventoryItem {
+  id            String   @id @default(cuid())
+  name          String
+  description   String?
+  sku           String?  @unique
+  barcode       String?
+  categoryId    String
+  quantity      Int      @default(1)
+  availableQty  Int      @default(1)
+  price         Float
+  replaceCost   Float?
+  image         String?
+  weight        Float?
+  dimensions    String?
+  condition     String   @default("excellent") // excellent, good, fair, poor
+  status        String   @default("available") // available, rented, maintenance, retired
+  tags          String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  category      InventoryCategory @relation(fields: [categoryId], references: [id])
+  proposalItems ProposalItem[]
+}
+
+model Project {
+  id           String   @id @default(cuid())
+  name         String
+  clientId     String
+  userId       String
+  eventDate    DateTime
+  eventEndDate DateTime?
+  venue        String?
+  venueAddress String?
+  status       String   @default("inquiry") // inquiry, proposal, confirmed, in_progress, completed, cancelled
+  notes        String?
+  setupTime    String?
+  teardownTime String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  client    Client     @relation(fields: [clientId], references: [id])
+  user      User       @relation(fields: [userId], references: [id])
+  proposals Proposal[]
+  payments  Payment[]
+  logistics Logistics[]
+  tasks     Task[]
+}
+
+model Proposal {
+  id          String   @id @default(cuid())
+  projectId   String
+  name        String
+  status      String   @default("draft") // draft, sent, viewed, accepted, declined, expired
+  subtotal    Float    @default(0)
+  taxRate     Float    @default(0)
+  taxAmount   Float    @default(0)
+  discount    Float    @default(0)
+  total       Float    @default(0)
+  depositPct  Float    @default(50)
+  depositAmt  Float    @default(0)
+  terms       String?
+  expiresAt   DateTime?
+  sentAt      DateTime?
+  signedAt    DateTime?
+  signedBy    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  project Project        @relation(fields: [projectId], references: [id])
+  items   ProposalItem[]
+}
+
+model ProposalItem {
+  id          String @id @default(cuid())
+  proposalId  String
+  itemId      String
+  quantity    Int    @default(1)
+  unitPrice   Float
+  totalPrice  Float
+  notes       String?
+  sortOrder   Int    @default(0)
+
+  proposal Proposal      @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+  item     InventoryItem @relation(fields: [itemId], references: [id])
+}
+
+model Payment {
+  id        String   @id @default(cuid())
+  projectId String
+  clientId  String
+  amount    Float
+  method    String   @default("card") // card, check, cash, transfer, other
+  status    String   @default("pending") // pending, completed, failed, refunded
+  type      String   @default("payment") // deposit, payment, refund
+  reference String?
+  notes     String?
+  paidAt    DateTime?
+  dueDate   DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id])
+  client  Client  @relation(fields: [clientId], references: [id])
+}
+
+model Logistics {
+  id          String   @id @default(cuid())
+  projectId   String
+  type        String   @default("delivery") // delivery, pickup, setup, teardown
+  status      String   @default("scheduled") // scheduled, in_transit, completed, cancelled
+  date        DateTime
+  timeSlot    String?
+  address     String?
+  crew        String?  // comma-separated crew member names
+  vehicle     String?
+  notes       String?
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id])
+}
+
+model Task {
+  id          String   @id @default(cuid())
+  projectId   String?
+  userId      String?
+  title       String
+  description String?
+  status      String   @default("pending") // pending, in_progress, completed
+  priority    String   @default("medium") // low, medium, high, urgent
+  dueDate     DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  project Project? @relation(fields: [projectId], references: [id])
+  user    User?    @relation(fields: [userId], references: [id])
+}
+
+model Activity {
+  id        String   @id @default(cuid())
+  userId    String?
+  type      String   // project_created, proposal_sent, payment_received, inventory_added, etc.
+  message   String
+  metadata  String?  // JSON string for additional data
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id])
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  userId    String
+  subject   String?
+  body      String
+  channel   String   @default("internal") // internal, email, sms
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model CompanySettings {
+  id           String  @id @default(cuid())
+  companyName  String  @default("My Event Rental Company")
+  email        String?
+  phone        String?
+  address      String?
+  city         String?
+  state        String?
+  zip          String?
+  logo         String?
+  website      String?
+  taxRate      Float   @default(0)
+  currency     String  @default("USD")
+  timezone     String  @default("America/New_York")
+  defaultTerms String?
+}
