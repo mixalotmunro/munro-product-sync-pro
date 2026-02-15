@@ -1,0 +1,493 @@
+/* ═══════════════════════════════════════════════
+   Munro Event Rental — Admin Styles
+   ═══════════════════════════════════════════════ */
+
+/* ── Dashboard ────────────────────────────────── */
+.mer-dashboard h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1e3a5f;
+    margin-bottom: 24px;
+}
+
+.mer-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.mer-stat-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    border-left: 4px solid #e5e7eb;
+    position: relative;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.mer-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.mer-stat-blue { border-left-color: #3b82f6; }
+.mer-stat-green { border-left-color: #22c55e; }
+.mer-stat-purple { border-left-color: #8b5cf6; }
+.mer-stat-orange { border-left-color: #f59e0b; }
+
+.mer-stat-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.mer-stat-blue .mer-stat-icon { color: #3b82f6; }
+.mer-stat-green .mer-stat-icon { color: #22c55e; }
+.mer-stat-purple .mer-stat-icon { color: #8b5cf6; }
+.mer-stat-orange .mer-stat-icon { color: #f59e0b; }
+
+.mer-stat-info h3 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1f2937;
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.mer-stat-info p {
+    font-size: 14px;
+    color: #6b7280;
+    margin: 0;
+}
+
+.mer-stat-link {
+    display: block;
+    margin-top: 12px;
+    font-size: 13px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* Secondary stats */
+.mer-stats-secondary {
+    display: flex;
+    gap: 32px;
+    padding: 16px 24px;
+    background: #fff;
+    border-radius: 10px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.mer-mini-stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mer-mini-label {
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.mer-mini-value {
+    font-weight: 700;
+    font-size: 16px;
+    color: #1f2937;
+}
+
+/* Dashboard columns */
+.mer-dashboard-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+@media (max-width: 1024px) {
+    .mer-dashboard-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+.mer-dashboard-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.mer-dashboard-card h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.mer-dashboard-table {
+    border: none;
+    box-shadow: none;
+}
+
+.mer-dashboard-table th {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #6b7280;
+    font-weight: 600;
+    background: #f9fafb;
+    padding: 8px 12px;
+}
+
+.mer-dashboard-table td {
+    padding: 10px 12px;
+    font-size: 13px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.mer-dashboard-table td a {
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.mer-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #f3f4f6;
+}
+
+.mer-card-footer a:first-child {
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.mer-empty {
+    text-align: center;
+    color: #9ca3af;
+    padding: 32px 0;
+    font-style: italic;
+}
+
+/* Quick Actions */
+.mer-quick-actions {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    margin-bottom: 24px;
+}
+
+.mer-quick-actions h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.mer-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.mer-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    color: #374151;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.15s;
+}
+
+.mer-action-btn:hover {
+    background: #1e3a5f;
+    color: #fff;
+    border-color: #1e3a5f;
+}
+
+.mer-action-btn .dashicons {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+}
+
+/* ── Meta Box Fields ──────────────────────────── */
+.mer-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.mer-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.mer-field-full {
+    grid-column: 1 / -1;
+}
+
+.mer-field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #374151;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 6px;
+}
+
+.mer-field input[type="text"],
+.mer-field input[type="email"],
+.mer-field input[type="url"],
+.mer-field input[type="number"],
+.mer-field input[type="date"],
+.mer-field select,
+.mer-field textarea {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #1f2937;
+    background: #fff;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.mer-field input:focus,
+.mer-field select:focus,
+.mer-field textarea:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.mer-side-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mer-side-fields .mer-field label {
+    font-size: 11px;
+}
+
+.mer-side-fields .mer-field input,
+.mer-side-fields .mer-field select,
+.mer-side-fields .mer-field textarea {
+    padding: 6px 10px;
+    font-size: 13px;
+}
+
+/* Client event list */
+.mer-client-events {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.mer-client-events li {
+    padding: 8px 0;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.mer-client-events li:last-child {
+    border-bottom: none;
+}
+
+.mer-client-events a {
+    text-decoration: none;
+}
+
+/* ── Proposal Line Items ──────────────────────── */
+.mer-items-table {
+    border: none;
+    box-shadow: none;
+    margin-bottom: 12px;
+}
+
+.mer-items-table th {
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #6b7280;
+    background: #f9fafb;
+    padding: 8px 8px;
+}
+
+.mer-items-table td {
+    padding: 8px;
+    vertical-align: middle;
+}
+
+.mer-items-table select,
+.mer-items-table input {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.mer-items-table .mer-line-total {
+    font-weight: 600;
+    color: #1f2937;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.mer-remove-item {
+    color: #ef4444 !important;
+    border-color: #fca5a5 !important;
+}
+
+.mer-remove-item:hover {
+    background: #fef2f2 !important;
+}
+
+/* ── Proposal Totals ──────────────────────────── */
+.mer-totals-box {
+    padding: 4px 0;
+}
+
+.mer-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    font-size: 14px;
+}
+
+.mer-total-grand {
+    font-size: 18px;
+    padding-top: 12px;
+    margin-top: 8px;
+    border-top: 2px solid #1e3a5f;
+    color: #1e3a5f;
+}
+
+/* ── Reports Page ─────────────────────────────── */
+.mer-reports h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1e3a5f;
+    margin-bottom: 24px;
+}
+
+.mer-report-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+@media (max-width: 1024px) {
+    .mer-report-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.mer-report-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.mer-report-card h2 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f3f4f6;
+    color: #1f2937;
+}
+
+.mer-report-table {
+    border: none;
+    box-shadow: none;
+}
+
+.mer-report-table th {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #6b7280;
+    background: #f9fafb;
+    padding: 8px 12px;
+}
+
+.mer-report-table td {
+    padding: 10px 12px;
+    font-size: 13px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+/* ── Settings Page ────────────────────────────── */
+.mer-settings h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1e3a5f;
+    margin-bottom: 24px;
+}
+
+.mer-settings-form {
+    background: #fff;
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    max-width: 700px;
+}
+
+.mer-settings-form h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #1f2937;
+}
+
+.mer-settings-form .mer-field {
+    margin-bottom: 16px;
+}
+
+.mer-settings-form .mer-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.mer-settings-form input,
+.mer-settings-form select,
+.mer-settings-form textarea {
+    width: 100%;
+    max-width: 400px;
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+/* ── General ──────────────────────────────────── */
+.mer-admin-page .postbox-header h2 {
+    color: #1e3a5f;
+}
+
+.mer-admin-page .button-primary {
+    background: #1e3a5f;
+    border-color: #1e3a5f;
+}
+
+.mer-admin-page .button-primary:hover {
+    background: #2563eb;
+    border-color: #2563eb;
+}
