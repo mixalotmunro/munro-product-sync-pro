@@ -8,7 +8,8 @@
   },
   "scripts": {
     "sync": "node src/index.js",
-    "dry-run": "node src/index.js --dry-run"
+    "dry-run": "node src/index.js --dry-run",
+    "test": "node test/category-dedupe.test.mjs"
   },
   "type": "module",
   "dependencies": {

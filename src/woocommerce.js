@@ -6,6 +6,37 @@
 
 import WooCommerceRestApi from '@woocommerce/woocommerce-rest-api';
 
+/**
+ * Decode HTML entities in a taxonomy name.
+ *
+ * WordPress runs term names through kses for any user without the
+ * `unfiltered_html` capability, which turns a bare "&" into "&amp;". The REST
+ * API therefore reads back "Food &amp; Beverage Equipment" for a category whose
+ * real name is "Food & Beverage Equipment", and Goodshuffle sends us the bare
+ * form. Comparing the two raw strings never matches, so the sync used to create
+ * a NEW category on every run for every name containing an ampersand.
+ *
+ * Both sides are normalised through this before comparison. The loop matters
+ * because repeated re-saves compound the encoding to "&amp;amp;".
+ */
+function decodeEntities(str) {
+  let out = String(str ?? '');
+  for (let pass = 0; pass < 6; pass++) {
+    const next = out
+      .replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"')
+      .replace(/&#0?39;/g, "'")
+      .replace(/&#x27;/gi, "'")
+      .replace(/&apos;/g, "'")
+      .replace(/&nbsp;/g, ' ');
+    if (next === out) break;
+    out = next;
+  }
+  return out.trim();
+}
+
 export class WooCommerceClient {
   constructor({ url, consumerKey, consumerSecret }) {
     if (!url) throw new Error('WOOCOMMERCE_URL is required');
@@ -90,7 +121,7 @@ export class WooCommerceClient {
           hide_empty: false,
         });
         for (const cat of data) {
-          const key = `${cat.name}::${cat.parent}`;
+          const key = `${decodeEntities(cat.name)}::${cat.parent}`;
           this._categoryCache.set(key, cat);
         }
         if (data.length < 100) break;
@@ -98,7 +129,7 @@ export class WooCommerceClient {
       }
     }
 
-    const cacheKey = `${name}::${parentId}`;
+    const cacheKey = `${decodeEntities(name)}::${parentId}`;
     if (this._categoryCache.has(cacheKey)) {
       return this._categoryCache.get(cacheKey).id;
     }
@@ -128,19 +159,20 @@ export class WooCommerceClient {
           hide_empty: false,
         });
         for (const tag of data) {
-          this._tagCache.set(tag.name, tag);
+          this._tagCache.set(decodeEntities(tag.name), tag);
         }
         if (data.length < 100) break;
         page++;
       }
     }
 
-    if (this._tagCache.has(name)) {
-      return this._tagCache.get(name).id;
+    const tagKey = decodeEntities(name);
+    if (this._tagCache.has(tagKey)) {
+      return this._tagCache.get(tagKey).id;
     }
 
     const { data } = await this.api.post('products/tags', { name });
-    this._tagCache.set(name, data);
+    this._tagCache.set(tagKey, data);
     return data.id;
   }
 }
